@@ -159,6 +159,8 @@ export const EN: Record<string, string> = {
   // ajustes
   'Ajustes do vídeo': 'Video settings',
   'Duração do trajeto': 'Route duration',
+  'Vídeo longo: a gravação leva o mesmo tempo do vídeo (~{min} min). Mantenha a aba visível e o aparelho ligado na tomada.':
+    'Long video: recording takes as long as the video (~{min} min). Keep this tab visible and the device plugged in.',
   Estilo: 'Style',
   Formato: 'Format',
   Qualidade: 'Quality',

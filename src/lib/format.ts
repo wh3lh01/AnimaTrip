@@ -19,3 +19,11 @@ export function tripSubtitle(trip: Trip, legs: Leg[]): string {
   }
   return parts.join(' · ');
 }
+
+/** 45 → "45 s"; 150 → "2 min 30 s"; 600 → "10 min". */
+export function fmtDuration(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  if (!m) return `${s} s`;
+  return s ? `${m} min ${s} s` : `${m} min`;
+}

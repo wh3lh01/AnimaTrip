@@ -1,7 +1,10 @@
 import { useApp } from '../store';
-import { ASPECTS, STYLES } from '../lib/config';
+import { ASPECTS, DURATION_STEPS, STYLES, durationStep } from '../lib/config';
+import { fmtDuration } from '../lib/format';
 import type { AspectId, Quality, StyleId } from '../types';
 import { t } from '../i18n';
+
+const PRESETS = [20, 60, 120, 300, 600];
 
 export function SettingsPanel() {
   const settings = useApp((s) => s.settings);
@@ -14,10 +17,38 @@ export function SettingsPanel() {
       <fieldset disabled={disabled}>
         <label className="range">
           <span>
-            {t('Duração do trajeto')} <output>{settings.duration} s</output>
+            {t('Duração do trajeto')} <output>{fmtDuration(settings.duration)}</output>
           </span>
-          <input type="range" min={6} max={60} step={1} value={settings.duration} onChange={(e) => set({ duration: +e.target.value })} />
+          <input
+            type="range"
+            min={0}
+            max={DURATION_STEPS.length - 1}
+            step={1}
+            value={durationStep(settings.duration)}
+            aria-valuetext={fmtDuration(settings.duration)}
+            onChange={(e) => set({ duration: DURATION_STEPS[+e.target.value] })}
+          />
         </label>
+        <div className="duration-presets" role="group" aria-label={t('Duração do trajeto')}>
+          {PRESETS.map((sec) => (
+            <button
+              key={sec}
+              type="button"
+              className={settings.duration === sec ? 'on' : ''}
+              aria-pressed={settings.duration === sec}
+              onClick={() => set({ duration: sec })}
+            >
+              {fmtDuration(sec)}
+            </button>
+          ))}
+        </div>
+        {settings.duration >= 120 && (
+          <p className="hint">
+            {t('Vídeo longo: a gravação leva o mesmo tempo do vídeo (~{min} min). Mantenha a aba visível e o aparelho ligado na tomada.', {
+              min: Math.ceil(settings.duration / 60),
+            })}
+          </p>
+        )}
         <div className="row">
           <label>
             {t('Estilo')}

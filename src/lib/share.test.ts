@@ -17,13 +17,13 @@ const trip: Trip = {
 
 describe('encodeTrip / decodeTrip', () => {
   it('ida e volta preserva título, paradas, datas, notas e modos (com acentos e emoji)', () => {
-    const code = encodeTrip(trip, { ...DEFAULT_SETTINGS, duration: 33, style: 'satelite', tilt: false });
+    const code = encodeTrip(trip, { ...DEFAULT_SETTINGS, duration: 300, style: 'satelite', tilt: false });
     expect(code).toMatch(/^[\w-]+$/);
     const out = decodeTrip(code, id);
     expect(out.trip.title).toBe(trip.title);
     expect(out.trip.modes).toEqual(['bus']);
     expect(out.trip.stops[0]).toMatchObject({ name: 'Fortaleza', sub: 'CE', date: '2026-01-10', note: 'Praia de Iracema ☀️' });
-    expect(out.settings).toMatchObject({ duration: 33, style: 'satelite', tilt: false });
+    expect(out.settings).toMatchObject({ duration: 300, style: 'satelite', tilt: false });
   });
   it('não leva fotos no link', () => {
     const out = decodeTrip(encodeTrip(trip, DEFAULT_SETTINGS), id);

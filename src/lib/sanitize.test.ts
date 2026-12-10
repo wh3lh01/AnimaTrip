@@ -85,3 +85,10 @@ describe('fotos, links, ajustes e ids', () => {
     expect(isUuid("1' or '1'='1")).toBe(false);
   });
 });
+
+describe('duração', () => {
+  it('aceita até 10 min e recusa além disso', () => {
+    expect(sanitizeSettings({ duration: 600 })).toEqual({ duration: 600 });
+    expect(sanitizeSettings({ duration: 601 })).toEqual({});
+  });
+});

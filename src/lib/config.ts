@@ -99,3 +99,16 @@ export const EXAMPLE_TRIP: Omit<Trip, 'stops'> & { stops: Omit<Trip['stops'][num
   // São Paulo → Rio: Ana de carro, Beto de moto
   convoy: [[{ id: 'moto-beto', mode: 'moto', riders: ['beto'] }], [], []],
 };
+
+/** Duração do trajeto: de 6 s a 10 min. */
+export const MIN_DURATION = 6;
+export const MAX_DURATION = 600;
+/** Valores do controle deslizante: passos finos no começo, maiores nos vídeos longos. */
+export const DURATION_STEPS: number[] = [
+  ...Array.from({ length: 28 }, (_, i) => 6 + i * 2), // 6..60 s, de 2 em 2
+  75, 90, 105, 120, 150, 180, 210, 240, 270, 300, 360, 420, 480, 540, 600,
+];
+/** Índice do passo mais próximo de uma duração qualquer. */
+export const durationStep = (sec: number) =>
+  DURATION_STEPS.reduce((best, v, i) => (Math.abs(v - sec) < Math.abs(DURATION_STEPS[best] - sec) ? i : best), 0);
+export const clampDuration = (sec: number) => Math.min(MAX_DURATION, Math.max(MIN_DURATION, Math.round(sec)));

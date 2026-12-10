@@ -11,7 +11,7 @@ trajeto no mapa e grave um vídeo (MP4/WebM) — tudo no navegador.
 - Animação com câmera que segue o veículo e enquadra cada trecho (mapa sempre plano, norte para cima)
 - Datas espertas: o calendário abre no mês da parada anterior (ou da última data usada), atalhos "mesmo dia / +1 dia / +2 dias / +1 semana" e, ao mudar uma data, opção de mover junto as paradas seguintes
 - Diário: data, nota e foto por parada; título, estatísticas e legenda por modo
-- Vídeo 720p/1080p em 16:9, 9:16 ou 1:1, com título, cartões das paradas e atribuição gravados no vídeo
+- Vídeo de 6 s a 10 min (atalhos 20 s, 1, 2, 5 e 10 min), 720p/1080p em 16:9, 9:16 ou 1:1, com título, cartões das paradas e atribuição gravados no vídeo
 - Várias rotas independentes na mesma viagem (cada uma com cor, paradas e transportes; viajantes compartilhados); rotas vinculadas animam juntas no vídeo numa linha do tempo por dias (a data da parada é o dia de chegada; dias sem viagem passam mais rápido)
 - Paradas podem ser ocultadas (saem do mapa, da rota e do vídeo) e a lista de paradas de cada rota pode ser minimizada
 - Busca: cidades (Open-Meteo/GeoNames) + lugares (Photon) em paralelo; Enter procura o endereço (Nominatim, Brasil primeiro); CEP (BrasilAPI/ViaCEP) e coordenadas

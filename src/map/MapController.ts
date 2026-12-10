@@ -739,10 +739,15 @@ export class MapController {
     const comp = this.composite();
     const paint = () => comp.paint();
     this.map.on('render', paint);
+    // vídeos longos: bitrate menor para o arquivo (que fica na memória até o fim) não passar de ~450 MB
+    const base = this.settings.quality === '1080' ? 12e6 : 6e6;
+    const estSec = this.settings.duration + 40; // trajeto + paradas + abertura/fechamento (estimativa)
     const rec = new MediaRecorder(comp.canvas.captureStream(30), {
       mimeType: mime,
-      videoBitsPerSecond: this.settings.quality === '1080' ? 12e6 : 6e6,
+      videoBitsPerSecond: Math.round(Math.max(2.5e6, Math.min(base, (450e6 * 8) / estSec))),
     });
+    // não deixa a tela apagar no meio de uma gravação longa
+    const lock = await navigator.wakeLock?.request('screen').catch(() => null);
     const chunks: Blob[] = [];
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     const stopped = new Promise((r) => (rec.onstop = r));
@@ -757,6 +762,7 @@ export class MapController {
       return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.startsWith('video/mp4') ? 'mp4' : 'webm' };
     } finally {
       if (rec.state !== 'inactive') rec.stop();
+      lock?.release().catch(() => {});
       this.map.off('render', paint);
       this.map.setPixelRatio(prevPR);
     }

@@ -1,5 +1,5 @@
 import type { ConvoyVehicle, ModeId, Stop, Traveler, Trip, VideoSettings } from '../types';
-import { MODES, STYLES, ASPECTS } from './config';
+import { MODES, STYLES, ASPECTS, clampDuration } from './config';
 import { t } from '../i18n';
 import { LIMITS, sanitizeTrip } from './sanitize';
 
@@ -109,7 +109,7 @@ export function decodeTrip(code: string, newId: () => string): { trip: Trip; set
   );
   const settings: Partial<VideoSettings> = { tilt: d.t === 1 };
   if (d.sg != null) settings.suggestions = d.sg === 1;
-  if (typeof d.d === 'number') settings.duration = Math.min(60, Math.max(6, d.d));
+  if (typeof d.d === 'number' && Number.isFinite(d.d)) settings.duration = clampDuration(d.d);
   if (d.st in STYLES) settings.style = d.st as VideoSettings['style'];
   if (d.a in ASPECTS) settings.aspect = d.a as VideoSettings['aspect'];
   const trip: Trip = { title: d.n || t('Minha viagem'), stops, modes };

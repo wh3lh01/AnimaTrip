@@ -1,5 +1,5 @@
 import type { Attraction, ConvoyVehicle, ModeId, Stop, Traveler, Trip, VideoSettings } from '../types';
-import { ASPECTS, MODES, STYLES } from './config';
+import { ASPECTS, MAX_DURATION, MIN_DURATION, MODES, STYLES } from './config';
 
 // Toda viagem que vem de fora (link #r=, viagem pública da nuvem, localStorage) passa por aqui.
 // Regra: só sai o que tem o tipo, o tamanho e a origem esperados; o resto é descartado.
@@ -155,7 +155,7 @@ export const isUuid = (v: unknown): v is string =>
 export function sanitizeSettings(raw: unknown): Partial<VideoSettings> {
   const r = obj(raw);
   const out: Partial<VideoSettings> = {};
-  const d = num(r.duration, 6, 60);
+  const d = num(r.duration, MIN_DURATION, MAX_DURATION);
   if (d != null) out.duration = d;
   if (typeof r.style === 'string' && Object.hasOwn(STYLES, r.style)) out.style = r.style as VideoSettings['style'];
   if (typeof r.aspect === 'string' && Object.hasOwn(ASPECTS, r.aspect)) out.aspect = r.aspect as VideoSettings['aspect'];
