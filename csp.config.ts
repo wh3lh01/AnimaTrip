@@ -13,6 +13,7 @@ export function buildCsp(supabaseUrl?: string): string {
   }
   const map = ['https://tiles.openfreemap.org', 'https://server.arcgisonline.com'];
   const apis = [
+    'https://valhalla1.openstreetmap.de',
     'https://routing.openstreetmap.de',
     'https://photon.komoot.io',
     'https://nominatim.openstreetmap.org',

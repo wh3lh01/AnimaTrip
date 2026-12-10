@@ -74,7 +74,7 @@ src/
   lib/
     config.ts             modos, estilos de mapa, formatos, exemplo
     geo.ts                haversine, grande círculo, interpolação (puro, testado)
-    services.ts           OSRM (rotas), Photon/Nominatim (busca)
+    services.ts           Valhalla + OSRM de reserva (rotas), Photon/Nominatim (busca)
     share.ts              link compartilhável (puro, testado)
     cloud.ts, supabase.ts persistência na nuvem
 supabase/migrations/      schema + RLS + storage
@@ -90,7 +90,7 @@ O vídeo é gerado num canvas 2D que compõe, a cada quadro, o canvas WebGL do m
 |---|---|---|
 | Mapa vetorial | [OpenFreeMap](https://openfreemap.org) | gratuito, sem chave |
 | Satélite | Esri World Imagery | gratuito com atribuição; **revise os termos antes de uso comercial** (alternativa: MapTiler) |
-| Rotas | OSRM da FOSSGIS (`routing.openstreetmap.de`) | servidor comunitário, sem SLA — para produção use OSRM/Valhalla próprios ou um provedor pago |
+| Rotas | Valhalla da FOSSGIS (`valhalla1.openstreetmap.de`); reserva: OSRM (`routing.openstreetmap.de`) | servidores comunitários, sem SLA (no máx. 2 pedidos simultâneos) — para produção use instância própria ou um provedor pago |
 | Busca | Photon (komoot) → fallback Nominatim | Nominatim: máx. 1 req/s; para produção, Photon próprio ou provedor pago |
 | Passeios | Wikidata Query Service → Wikipédia | consultas levam alguns segundos; resultado fica em cache por 30 dias no navegador |
 
