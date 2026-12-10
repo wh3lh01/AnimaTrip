@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rota Animada</string>
+    <string name="title_activity_main">Rota Animada</string>
+    <string name="package_name">com.rotaanimada.app</string>
+    <string name="custom_url_scheme">com.rotaanimada.app</string>
+</resources>

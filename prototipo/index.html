@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rota Animada — protótipo</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside id="panel">
+    <header class="brand">
+      <div class="logo">◆</div>
+      <div>
+        <h1>Rota Animada</h1>
+        <p>Monte a viagem, aperte play, grave o vídeo.</p>
+      </div>
+    </header>
+
+    <section class="trip">
+      <input id="title" class="title-input" type="text" maxlength="60" placeholder="Nome da viagem" aria-label="Nome da viagem" />
+      <p id="summary"></p>
+      <div id="legend"></div>
+    </section>
+
+    <section class="search">
+      <input id="search" type="search" placeholder="Buscar lugar e adicionar parada…" autocomplete="off" />
+      <ul id="results" hidden></ul>
+      <p class="hint">Ou clique no mapa para adicionar uma parada.</p>
+    </section>
+
+    <section id="stops" aria-label="Paradas"></section>
+
+    <section class="empty" id="empty">
+      <p>Nenhuma parada ainda.</p>
+      <button id="example" class="ghost">Carregar viagem de exemplo</button>
+    </section>
+
+    <details class="settings" open>
+      <summary>Ajustes do vídeo</summary>
+      <label>Duração do trajeto <output id="durOut">20 s</output>
+        <input id="duration" type="range" min="6" max="60" step="1" value="20" />
+      </label>
+      <div class="row">
+        <label>Estilo
+          <select id="style">
+            <option value="colorido">Colorido</option>
+            <option value="claro">Claro</option>
+            <option value="vivo">Vivo</option>
+            <option value="escuro">Escuro</option>
+            <option value="satelite">Satélite</option>
+          </select>
+        </label>
+        <label>Formato
+          <select id="aspect">
+            <option value="16:9">16:9 paisagem</option>
+            <option value="9:16">9:16 stories</option>
+            <option value="1:1">1:1 quadrado</option>
+            <option value="livre">Tela cheia</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Qualidade
+          <select id="quality">
+            <option value="720">720p</option>
+            <option value="1080" selected>1080p</option>
+          </select>
+        </label>
+        <label class="check"><input id="tilt" type="checkbox" checked /> Câmera 3D</label>
+      </div>
+      <div class="row">
+        <label class="check"><input id="overlays" type="checkbox" checked /> Título, cartões e legenda no vídeo</label>
+      </div>
+    </details>
+
+    <footer class="actions">
+      <button id="play" class="primary">▶ Reproduzir</button>
+      <button id="record" class="accent">● Gravar vídeo</button>
+      <div class="row small">
+        <button id="image" class="ghost">Salvar imagem</button>
+        <button id="share" class="ghost">Copiar link</button>
+        <button id="clear" class="ghost danger">Limpar</button>
+      </div>
+      <p id="status" role="status"></p>
+    </footer>
+  </aside>
+
+  <main id="stage">
+    <div id="frame"><div id="map"></div><canvas id="overlay"></canvas><div id="rec-badge" hidden>● REC</div></div>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
