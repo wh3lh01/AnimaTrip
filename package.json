@@ -17,25 +17,25 @@
     "android:open": "cap open android"
   },
   "dependencies": {
-    "@capacitor/android": "^9.1.1",
+    "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.1.1",
     "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/share": "^9.0.2",
-    "@supabase/supabase-js": "^2.120.0",
-    "maplibre-gl": "^6.21.0",
+    "@capacitor/share": "^9.0.3",
+    "@supabase/supabase-js": "^2.121.0",
+    "maplibre-gl": "^6.23.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.1.1",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@capacitor/cli": "^9.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0",
+    "oxlint": "^1.99.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "overrides": {
